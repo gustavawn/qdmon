@@ -1,0 +1,44 @@
+apiVersion: 1
+
+datasources:
+  - name: Zabbix-PostgreSQL
+    uid: zabbix-pg-ds
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    database: ${POSTGRES_DB}
+    user: ${POSTGRES_USER}
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1800
+      timescaledb: false
+    editable: true
+
+  - name: Zabbix-ClickHouse-APM
+    uid: zabbix-ch-apm-ds
+    type: clickhouse
+    access: proxy
+    url: http://clickhouse:8123
+    database: ${CLICKHOUSE_DB}
+    user: ${CLICKHOUSE_USER}
+    secureJsonData:
+      password: ${CLICKHOUSE_PASSWORD}
+    editable: true
+
+  - name: Zabbix-API
+    uid: zabbix-api-ds
+    type: alexanderzobnin-zabbix-datasource
+    access: proxy
+    url: ${ZBX_API_URL}
+    user: ${ZBX_API_USER}
+    secureJsonData:
+      password: ${ZBX_API_PASSWORD}
+    jsonData:
+      dbConnectionEnabled: true
+      dbConnectionDatasourceId: Zabbix-PostgreSQL
+      dbConnectionDatasourceUid: zabbix-pg-ds
+      trends: true
+      cacheTTL: "1m"
+    editable: true
